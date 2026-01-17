@@ -1,0 +1,2 @@
+"""OCR Service application package."""
+

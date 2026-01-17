@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ocr-service:
+    build: .
+    container_name: ocr_service
+    ports:
+      - "8000:8000"
+    environment:
+      - OCR_PRIMARY_PROVIDER=${OCR_PRIMARY_PROVIDER:-google_vision}
+      - DATABASE_URL=${DATABASE_URL:-postgresql+asyncpg://postgres:postgres@host.docker.internal:5432/ocr_db}
+      - STORAGE_BACKEND=${STORAGE_BACKEND:-local}
+      - STORAGE_PATH=${STORAGE_PATH:-/app/documents}
+      - GOOGLE_CLOUD_VISION_CREDENTIALS_PATH=${GOOGLE_CLOUD_VISION_CREDENTIALS_PATH:-/app/google_cloudvision.json}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - JWT_SERVICE_SECRET=${JWT_SERVICE_SECRET}
+    volumes:
+      - ./google_cloudvision.json:/app/google_cloudvision.json
+      - ./documents:/app/documents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
